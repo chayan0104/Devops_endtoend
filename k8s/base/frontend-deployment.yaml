@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devsecops-frontend
+  labels:
+    app: devsecops-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devsecops-frontend
+  template:
+    metadata:
+      labels:
+        app: devsecops-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: devsecops/frontend:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 15

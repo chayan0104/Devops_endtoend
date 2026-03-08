@@ -1,0 +1,19 @@
+falco:
+  jsonOutput: true
+  jsonIncludeOutputProperty: true
+  jsonIncludeTagsProperty: true
+  priority: debug
+
+driver:
+  kind: modern_ebpf
+
+falcosidekick:
+  enabled: true
+  config:
+    webhook:
+      address: ""
+      customheaders: {}
+    slack:
+      webhookurl: ""
+    teams:
+      webhookurl: ""

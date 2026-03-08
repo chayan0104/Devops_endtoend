@@ -1,0 +1,44 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node
+node_modules/
+dist/
+coverage/
+npm-debug.log*
+pnpm-lock.yaml
+yarn.lock
+
+# Java / Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*.tfvars
+*.tfplan
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Kubernetes / logs
+*.log
+tmp/

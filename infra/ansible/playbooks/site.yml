@@ -1,0 +1,12 @@
+- name: Baseline configuration for all nodes
+  hosts: all
+  become: true
+  roles:
+    - common
+    - docker
+
+- name: Configure k3s node
+  hosts: k3s
+  become: true
+  roles:
+    - k3s

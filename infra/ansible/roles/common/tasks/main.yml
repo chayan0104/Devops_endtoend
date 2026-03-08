@@ -1,0 +1,15 @@
+---
+- name: Update system packages
+  ansible.builtin.package:
+    name: "*"
+    state: latest
+
+- name: Install base packages
+  ansible.builtin.package:
+    name:
+      - git
+      - curl
+      - unzip
+      - jq
+      - python3-pip
+    state: present
